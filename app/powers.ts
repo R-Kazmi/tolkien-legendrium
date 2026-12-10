@@ -1,0 +1,33 @@
+// More about each of the Powers, shown in the choir. Keyed by the name used in data.tsx.
+export type PowerNotes = { realm: string; bond: string; later: string };
+
+export const POWER_NOTES: Record<string, PowerNotes> = {
+  "Eru Ilúvatar": { realm: "The Timeless Halls, outside the world", bond: "Father of the Ainur, and of Elves and Men", later: "He acts directly only a handful of times: he gives the Dwarves true life, drowns Númenor, and sends Gandalf back from death." },
+  "Manwë": { realm: "The airs, winds and clouds; his halls stand on Taniquetil", bond: "Spouse of Varda; brother of Melkor in the thought of Ilúvatar", later: "He sends the Eagles, and it is he who chooses the wizards. He could not comprehend evil, which is why he pardoned Melkor." },
+  "Ulmo": { realm: "All waters; he keeps no fixed dwelling", bond: "He lives alone; Ossë and Uinen are his vassals", later: "He warns Turgon and Finrod to build hidden cities, rises before Tuor at Vinyamar, and bears Elwing up out of the sea." },
+  "Aulë": { realm: "Rock, metal and gems; his smithies are in Valinor", bond: "Spouse of Yavanna", later: "Maker of the Dwarves, of the Two Lamps, and of the vessels of the Sun and Moon. The Noldor were his pupils." },
+  "Oromë": { realm: "The forests of Middle-earth, which he hunted on his horse Nahar", bond: "Spouse of Vána; brother of Nessa", later: "He gave the Elves the name Eldar, people of the stars. The Rohirrim say their great horses descend from his." },
+  "Námo": { realm: "The Halls of Mandos, in the west of Valinor", bond: "Spouse of Vairë; brother of Irmo and Nienna", later: "He pronounces the Doom of the Noldor, and is moved to pity once only, by the song of Lúthien." },
+  "Irmo": { realm: "The gardens of Lórien in Valinor", bond: "Spouse of Estë; brother of Námo and Nienna", later: "Olórin lived long in his gardens, and the Golden Wood of Middle-earth carries their name." },
+  "Tulkas": { realm: "Strength and deeds of arms", bond: "Spouse of Nessa", later: "He came last into Arda, to fight Melkor, and bound him with the great chain Angainor." },
+  "Varda": { realm: "Light and the stars; she dwells with Manwë on Taniquetil", bond: "Spouse of Manwë", later: "The hymn the hobbits hear in the woods of the Shire is sung to her, and Sam calls on her name, Elbereth, in Shelob's lair." },
+  "Yavanna": { realm: "All that grows, from moss to the tallest trees", bond: "Spouse of Aulë; elder sister of Vána", later: "She made the Two Trees, and drew the Sun and Moon from their last fruit and flower. The Ents are her thought given legs." },
+  "Nienna": { realm: "Grief, pity and endurance; her halls look out from the walls of the world", bond: "Sister of Námo and Irmo", later: "Her tears watered the Two Trees. Gandalf's pity for Gollum, which decides the fate of the Ring, was learned from her." },
+  "Estë": { realm: "Rest and healing; the island in the lake Lórellin", bond: "Spouse of Irmo", later: "The Valar themselves come to her gardens to lay their burdens down." },
+  "Vairë": { realm: "The woven record of everything that has been", bond: "Spouse of Námo", later: "Her webs clothe the Halls of Mandos, which grow wider as the ages pass." },
+  "Vána": { realm: "Flowers, birds and youth", bond: "Spouse of Oromë; younger sister of Yavanna", later: "She keeps gardens of golden flowers in Valinor, where the spirit Arien once worked." },
+  "Nessa": { realm: "Swiftness and the dance", bond: "Spouse of Tulkas; sister of Oromë", later: "She wedded Tulkas at the great feast on Almaren, the hour Melkor chose to begin his secret return." },
+  "Melkor": { realm: "At first a share in every other's gift; later the fortresses of Utumno and Angband", bond: "Brother of Manwë in the thought of Ilúvatar", later: "He poured his strength into the substance of the world itself, so that all of Middle-earth carries his mark." },
+  "Eönwë": { realm: "Arms; no one in Arda surpasses him", bond: "Herald and banner-bearer of Manwë", later: "After the War of Wrath he ordered Sauron back to Valinor for judgement. Sauron hid instead." },
+  "Ilmarë": { realm: "Starlight", bond: "Handmaid of Varda", later: "Named beside Eönwë as chief among the Maiar." },
+  "Ossë": { realm: "The coasts and waves of Middle-earth", bond: "Spouse of Uinen; vassal of Ulmo", later: "He taught the Teleri to build ships, and raised the island of Númenor out of the sea." },
+  "Uinen": { realm: "The calm seas, and everything that lives in them", bond: "Spouse of Ossë", later: "The mariners of Númenor revered her, and for long had her protection." },
+  "Melian": { realm: "Akin to Yavanna; she tended the trees of Lórien", bond: "Wife of Thingol; mother of Lúthien", later: "Her Girdle kept Doriath hidden for centuries. Through Lúthien her blood runs to Elrond, Arwen and Aragorn." },
+  "Arien": { realm: "The Sun; a spirit of fire that Melkor could not corrupt", bond: "Once a gardener of Vána's golden flowers", later: "Morgoth feared her, and his servants still shun the daylight she carries." },
+  "Tilion": { realm: "The Moon", bond: "A hunter of Oromë's company, who carried a silver bow", later: "He loves Arien and steers too close to her, which is why the Moon is scarred and wanders." },
+  "Olórin": { realm: "Dreams and wisdom; he lived in Lórien", bond: "Pupil of Nienna; of the people of Manwë and Varda", later: "Gandalf. Alone of the five wizards, he finished the task he was sent to do." },
+  "Curumo": { realm: "Craft and deep lore", bond: "Of the people of Aulë, as Sauron was", later: "Saruman the White, whose study of the Enemy's arts turned into imitation." },
+  "Aiwendil": { realm: "Birds, beasts and herbs", bond: "Of the people of Yavanna", later: "Radagast the Brown, who lived at Rhosgobel on the edge of Mirkwood." },
+  "Sauron": { realm: "Order and craft, turned to domination", bond: "Once of the people of Aulë; lieutenant of Melkor", later: "Lord of Werewolves in the First Age, Lord of Gifts and of the Rings in the Second, the Necromancer and the Eye in the Third." },
+  "Balrogs": { realm: "Flame and shadow", bond: "Maiar who went over to Melkor before the world was shaped; Gothmog was their lord", later: "They slew Fëanor and Fingon. One fled the War of Wrath and slept under the Misty Mountains until the Dwarves woke it." },
+};
