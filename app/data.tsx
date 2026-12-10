@@ -21,7 +21,10 @@ export const STATS: [string, string][] = [
 
 export const BIO = [
   "Born in Bloemfontein and orphaned by twelve, Tolkien grew up around Birmingham, inventing languages for pleasure. He survived the Battle of the Somme in 1916, where two of his closest friends were killed, and began The Book of Lost Tales while recovering from trench fever.",
+  "At King Edward's School he and three close friends formed a small society, the T.C.B.S., who meant to change the world through art. At Oxford he came upon a Finnish grammar in the college library and fell for the language at once. Finnish and Welsh became the models for the two great Elvish tongues, Quenya and Sindarin.",
+  "He met Edith Bratt at sixteen, when both lodged in the same Birmingham house. His guardian forbade the romance until he came of age, and on the night he turned twenty-one he wrote to her again. In 1917, in a wood near Roos in Yorkshire, she danced for him among hemlock flowers, and that moment became Lúthien dancing for Beren.",
   "As an Oxford professor he told stories to his children that became The Hobbit, then spent some twelve years on its sequel, reading chapters aloud to C. S. Lewis and the Inklings.",
+  "The Lord of the Rings appeared in 1954 and 1955, split into three volumes because paper was costly after the war. An unauthorised American paperback in 1965 made it a campus sensation, and sales ran into the millions. A devout Catholic all his life, Tolkien called it a fundamentally religious work, though he disliked allegory and said so often.",
   "He never finished The Silmarillion. His son Christopher devoted his life to the papers, publishing it in 1977 and tracing every draft across twelve volumes of The History of Middle-earth.",
 ];
 
@@ -29,11 +32,25 @@ export const HAND_NOTE = "The languages came first. The stories grew up to give 
 
 export const TIMELINE: [string, string][] = [
   ["1892", "Born 3 January in Bloemfontein, Orange Free State."],
+  ["1895", "His mother takes him and his brother Hilary to England; his father dies in South Africa the following year."],
   ["1904", "His mother Mabel dies; he and his brother become wards of Father Francis Morgan."],
+  ["1911", "Goes up to Exeter College, Oxford, to read Classics, and soon turns to English language and literature."],
+  ["1913", "On his twenty-first birthday writes to Edith Bratt again; within weeks they are engaged."],
+  ["1914", "Writes a poem on the voyage of Éarendel the Evening Star, the first seed of the legendarium."],
   ["1916", "Marries Edith Bratt; serves as a signals officer on the Somme."],
+  ["1917", "Invalided home with trench fever, begins The Book of Lost Tales with The Fall of Gondolin. His first son, John, is born."],
+  ["1920", "Appointed Reader in English Language at the University of Leeds."],
   ["1925", "Rawlinson and Bosworth Professor of Anglo-Saxon at Oxford."],
+  ["1926", "Meets C. S. Lewis at a faculty meeting; the Inklings later grow out of their friendship."],
+  ["c. 1930", "Marking exam papers, he writes on a blank page the first line about a hobbit who lived in a hole in the ground."],
   ["1936", "His lecture on Beowulf transforms how the poem is read."],
+  ["1937", "The Hobbit is published on 21 September. His publisher asks for more, and that December he begins the sequel."],
   ["1945", "Merton Professor of English Language and Literature."],
+  ["1949", "Finishes The Lord of the Rings, after about twelve years of work."],
+  ["1959", "Retires from his Oxford chair."],
+  ["1965", "An unauthorised American paperback makes him a cult author on college campuses."],
+  ["1971", "Edith dies on 29 November."],
+  ["1972", "Appointed CBE; Oxford awards him an honorary Doctorate of Letters."],
   ["1973", "Dies 2 September; buried beside Edith beneath the names Lúthien and Beren."],
 ];
 
@@ -201,37 +218,37 @@ export const REGIONS: [string, number, number][] = [
 export type Place = [string, number, number, 0 | 1, [number, number, "start" | "middle" | "end"] | null, string];
 
 export const PLACES: Place[] = [
-  ["Hobbiton", 158, 204, 1, [0, -9, "middle"], "Village in the Shire's Westfarthing. Bag End, home of Bilbo and later Frodo, is dug into the Hill above it."],
-  ["Old Forest and Barrow-downs", 206, 224, 0, null, "An ancient, watchful wood on the Shire's border and the haunted downs beyond, where Tom Bombadil twice rescues the hobbits. The planned film Shadow of the Past returns here."],
-  ["Bree", 226, 200, 1, [0, -9, "middle"], "Crossroads town where Men and Hobbits live side by side. At its inn Frodo first meets the Ranger called Strider."],
-  ["Weathertop", 262, 192, 0, null, "Amon Sûl, a ruined watchtower of Arnor. Frodo is stabbed here with the Witch-king's Morgul-knife."],
-  ["Fornost", 222, 160, 0, null, "Ruined capital of Arthedain, last northern kingdom of the Dúnedain, near which the Witch-king was routed in TA 1975."],
-  ["Grey Havens", 111, 198, 1, [-8, 4, "end"], "Mithlond, Círdan's harbour at the head of the Gulf of Lune. The Elven ships sail from here into the West."],
-  ["Trollshaws", 296, 180, 0, null, "Wild woods where Thorin's company is caught by three trolls, who turn to stone at dawn."],
-  ["Rivendell", 330, 186, 1, [6, 16, "end"], "Imladris, Elrond's hidden valley, founded in SA 1697. The Council of Elrond meets here and the Fellowship sets out."],
-  ["Moria", 356, 266, 1, [-8, 4, "end"], "Khazad-dûm, greatest of Dwarf-cities, delved beneath the Misty Mountains. Abandoned after its Balrog woke; Gandalf falls on its bridge."],
-  ["Lothlórien", 400, 286, 1, [15, 4, "start"], "The Golden Wood of Galadriel and Celeborn, where time seems to stand still under the protection of Nenya."],
-  ["Gladden Fields", 403, 230, 0, null, "Marshes where Isildur was slain and the Ring lost. Nearly two and a half thousand years later Déagol found it here."],
-  ["The Carrock", 398, 166, 0, null, "A rock in the Anduin near the house of Beorn the skin-changer, where the Eagles set Thorin's company down."],
-  ["Elvenking's halls", 472, 118, 0, null, "Thranduil's cavern-fortress in northern Mirkwood, from which the dwarves escaped in barrels."],
-  ["Lake-town and Dale", 523, 128, 0, null, "Esgaroth on the Long Lake, destroyed by Smaug, and the rebuilt city of Dale beneath the Mountain."],
-  ["Erebor", 515, 100, 1, [8, 4, "start"], "The Lonely Mountain. Seized by Smaug in TA 2770 and reclaimed in 2941; afterwards the greatest Dwarf-kingdom of the North."],
-  ["Dol Guldur", 440, 268, 1, [0, -9, "middle"], "The hill of sorcery in southern Mirkwood where Sauron hid as the Necromancer until the White Council drove him out."],
-  ["Isengard", 355, 332, 1, [-8, 4, "end"], "The ring-wall around the tower of Orthanc, Saruman's stronghold, broken by the Ents."],
-  ["Fangorn", 381, 316, 0, null, "Ancient forest of Treebeard and the Ents, where Merry and Pippin escape the Uruk-hai."],
-  ["Helm's Deep", 362, 368, 1, [-8, 4, "end"], "The Hornburg fortress of Rohan, held through the night of 3 to 4 March 3019 until Gandalf and Erkenbrand arrived."],
-  ["Edoras", 396, 372, 1, [8, 4, "start"], "Royal seat of Rohan, crowned by the golden hall of Meduseld."],
-  ["Amon Hen", 450, 345, 0, null, "Hill of Sight above the Falls of Rauros, where the Fellowship breaks and Boromir falls."],
-  ["Dead Marshes", 492, 328, 0, null, "Mere over the ancient battlefield of Dagorlad, where pale faces of the slain gleam in the pools."],
-  ["Black Gate", 521, 347, 0, null, "The Morannon, gate of Mordor, where the Captains of the West make their desperate stand."],
-  ["Minas Tirith", 476, 404, 1, [-8, 14, "end"], "The White City of Gondor, built in seven tiers against Mount Mindolluin; besieged and relieved at the Pelennor Fields."],
-  ["Osgiliath", 493, 404, 0, null, "Ruined former capital of Gondor, straddling the Anduin."],
-  ["Minas Morgul and Cirith Ungol", 509, 404, 0, null, "The tower of the Nazgûl, and the stair and pass above it guarded by Shelob."],
-  ["Mount Doom", 560, 403, 1, [0, 19, "middle"], "Orodruin, the fiery mountain where Sauron forged the One Ring, and where it was unmade on 25 March 3019."],
-  ["Barad-dûr", 590, 388, 1, [8, 4, "start"], "Sauron's Dark Tower, founded on the power of the Ring; it fell in ruin when the Ring was destroyed."],
-  ["Dol Amroth", 398, 446, 0, null, "Coastal princedom of Gondor, whose Swan Knights ride to the Pelennor."],
-  ["Pelargir", 488, 440, 0, null, "Gondor's great river-port, where Aragorn and the Army of the Dead seize the Corsair fleet."],
-  ["Umbar", 462, 490, 1, [8, 4, "start"], "Haven of the Corsairs, once Númenor's great fortress, where Ar-Pharazôn landed and Sauron surrendered."],
+  ["Hobbiton", 158, 204, 1, [0, -9, "middle"], "Village in the Shire's Westfarthing. Bag End, home of Bilbo and later Frodo, is dug into the Hill above it. Bywater and its inn, the Green Dragon, lie just down the road, and the Party Field below the Hill."],
+  ["Old Forest and Barrow-downs", 206, 224, 0, null, "An ancient, watchful wood on the Shire's border and the haunted downs beyond, where Tom Bombadil twice rescues the hobbits. The planned film Shadow of the Past returns here. Old Man Willow traps the hobbits by the Withywindle, and a barrow-wight takes them in the fog."],
+  ["Bree", 226, 200, 1, [0, -9, "middle"], "Crossroads town where Men and Hobbits live side by side. At its inn Frodo first meets the Ranger called Strider. The Prancing Pony is kept by Barliman Butterbur, who forgot to send on Gandalf's letter."],
+  ["Weathertop", 262, 192, 0, null, "Amon Sûl, a ruined watchtower of Arnor. Frodo is stabbed here with the Witch-king's Morgul-knife. Elendil built its tower to hold a seeing-stone. Gandalf fought the Nine there three nights before the hobbits came."],
+  ["Fornost", 222, 160, 0, null, "Ruined capital of Arthedain, last northern kingdom of the Dúnedain, near which the Witch-king was routed in TA 1975. The hobbits always claimed they sent archers to that last battle of the North."],
+  ["Grey Havens", 111, 198, 1, [-8, 4, "end"], "Mithlond, Círdan's harbour at the head of the Gulf of Lune. The Elven ships sail from here into the West. Gandalf landed here around TA 1000 and received the Ring of Fire from Círdan."],
+  ["Trollshaws", 296, 180, 0, null, "Wild woods where Thorin's company is caught by three trolls, who turn to stone at dawn. Bert, Tom and William were still standing there in stone when Frodo passed in 3018."],
+  ["Rivendell", 330, 186, 1, [6, 16, "end"], "Imladris, Elrond's hidden valley, founded in SA 1697. The Council of Elrond meets here and the Fellowship sets out. Bilbo spent his last years in Middle-earth here, and Narsil was reforged here."],
+  ["Moria", 356, 266, 1, [-8, 4, "end"], "Khazad-dûm, greatest of Dwarf-cities, delved beneath the Misty Mountains. Abandoned after its Balrog woke; Gandalf falls on its bridge. Balin led a colony to retake it in 2989; within five years they had all perished."],
+  ["Lothlórien", 400, 286, 1, [15, 4, "start"], "The Golden Wood of Galadriel and Celeborn, where time seems to stand still under the protection of Nenya. Here the Fellowship rests a month, looks into Galadriel's Mirror, and receives her parting gifts."],
+  ["Gladden Fields", 403, 230, 0, null, "Marshes where Isildur was slain and the Ring lost. Nearly two and a half thousand years later Déagol found it here. Saruman later searched these marshes in secret for the Ring."],
+  ["The Carrock", 398, 166, 0, null, "A rock in the Anduin near the house of Beorn the skin-changer, where the Eagles set Thorin's company down. Beorn himself cut the steps up to its flat top."],
+  ["Elvenking's halls", 472, 118, 0, null, "Thranduil's cavern-fortress in northern Mirkwood, from which the dwarves escaped in barrels. Gollum was kept prisoner here until an Orc raid set him free in 3018."],
+  ["Lake-town and Dale", 523, 128, 0, null, "Esgaroth on the Long Lake, destroyed by Smaug, and the rebuilt city of Dale beneath the Mountain. Toys from Dale were among the presents at Bilbo's farewell party."],
+  ["Erebor", 515, 100, 1, [8, 4, "start"], "The Lonely Mountain. Seized by Smaug in TA 2770 and reclaimed in 2941; afterwards the greatest Dwarf-kingdom of the North. In the War of the Ring King Dáin fell before its gate, and Men and Dwarves held it together."],
+  ["Dol Guldur", 440, 268, 1, [0, -9, "middle"], "The hill of sorcery in southern Mirkwood where Sauron hid as the Necromancer until the White Council drove him out. Thráin, Thorin's father, died in its dungeons. After the war Galadriel threw down its walls."],
+  ["Isengard", 355, 332, 1, [-8, 4, "end"], "The ring-wall around the tower of Orthanc, Saruman's stronghold, broken by the Ents. Orthanc was raised by the Númenóreans and could not be broken; the Ents flooded everything around it."],
+  ["Fangorn", 381, 316, 0, null, "Ancient forest of Treebeard and the Ents, where Merry and Pippin escape the Uruk-hai. The Huorns that marched to Helm's Deep came out of this forest."],
+  ["Helm's Deep", 362, 368, 1, [-8, 4, "end"], "The Hornburg fortress of Rohan, held through the night of 3 to 4 March 3019 until Gandalf and Erkenbrand arrived. Saruman's blasting-fire breached the Deeping Wall. Behind the fortress lie the Glittering Caves."],
+  ["Edoras", 396, 372, 1, [8, 4, "start"], "Royal seat of Rohan, crowned by the golden hall of Meduseld. Gandalf healed Théoden here, and the mounds of the kings line the road, white with simbelmynë."],
+  ["Amon Hen", 450, 345, 0, null, "Hill of Sight above the Falls of Rauros, where the Fellowship breaks and Boromir falls. On the Seat of Seeing Frodo felt the Eye searching for him, and took off the Ring."],
+  ["Dead Marshes", 492, 328, 0, null, "Mere over the ancient battlefield of Dagorlad, where pale faces of the slain gleam in the pools. Gollum leads Frodo and Sam through, warning them never to follow the candle-lights."],
+  ["Black Gate", 521, 347, 0, null, "The Morannon, gate of Mordor, where the Captains of the West make their desperate stand. Frodo and Sam turned away from it with Gollum, to seek another way in."],
+  ["Minas Tirith", 476, 404, 1, [-8, 14, "end"], "The White City of Gondor, built in seven tiers against Mount Mindolluin; besieged and relieved at the Pelennor Fields. No two of its gates face the same way. The White Tree stood withered in the Citadel until Aragorn found a sapling."],
+  ["Osgiliath", 493, 404, 0, null, "Ruined former capital of Gondor, straddling the Anduin. Its Dome of Stars and palantír were lost in the Kin-strife; Faramir made his last stand there."],
+  ["Minas Morgul and Cirith Ungol", 509, 404, 0, null, "The tower of the Nazgûl, and the stair and pass above it guarded by Shelob. Gollum led the hobbits up the stairs; Sam rescued Frodo from the tower at the top."],
+  ["Mount Doom", 560, 403, 1, [0, 19, "middle"], "Orodruin, the fiery mountain where Sauron forged the One Ring, and where it was unmade on 25 March 3019. Only the fire in its heart, the Sammath Naur, burned hot enough to destroy it."],
+  ["Barad-dûr", 590, 388, 1, [8, 4, "start"], "Sauron's Dark Tower, founded on the power of the Ring; it fell in ruin when the Ring was destroyed. Built in the Second Age, thrown down by the Last Alliance, and raised again in the Third."],
+  ["Dol Amroth", 398, 446, 0, null, "Coastal princedom of Gondor, whose Swan Knights ride to the Pelennor. Its princes were said to have Elvish blood. Prince Imrahil rode to the Pelennor and stood among the Captains."],
+  ["Pelargir", 488, 440, 0, null, "Gondor's great river-port, where Aragorn and the Army of the Dead seize the Corsair fleet. It was founded by the Faithful of Númenor long before the Downfall."],
+  ["Umbar", 462, 490, 1, [8, 4, "start"], "Haven of the Corsairs, once Númenor's great fortress, where Ar-Pharazôn landed and Sauron surrendered. The Corsairs, rebels of Gondor and Black Númenóreans, raided its coasts for centuries."],
 ];
 
 export const ROUTES: { ring: [number, number][]; thorin: [number, number][] } = {
@@ -316,13 +333,13 @@ export const TALES: Tale[] = [
 ];
 
 export const RINGS: Record<string, [string, string]> = {
-  one: ["The One Ring", "Forged by Sauron alone in the fires of Orodruin around SA 1600, to master all the other rings; into it he poured much of his own native power. Plain gold to the eye, it shows a fiery inscription in the Black Speech when heated. Cut from his hand by Isildur, lost in the Anduin, hoarded by Gollum, found by Bilbo, and unmade where it was made on 25 March TA 3019."],
-  three: ["The Three", "Narya, Nenya and Vilya were made by Celebrimbor alone and never touched by Sauron. Yet they were bound to the One: while it endured the Elves dared not use them openly, and when it was destroyed their power faded."],
-  narya: ["Narya, the Ring of Fire", "Set with a red stone. Celebrimbor gave it to Gil-galad, who passed it to Círdan; Círdan gave it to Gandalf on his arrival, to kindle hearts against despair."],
-  nenya: ["Nenya, the Ring of Adamant", "Mithril set with a white stone, the Ring of Water. Worn by Galadriel, it preserved Lothlórien from the decay of time."],
-  vilya: ["Vilya, the Ring of Air", "Gold with a great blue stone, mightiest of the Three. Held by Gil-galad, then by Elrond at Rivendell."],
-  seven: ["The Seven", "Given to the Dwarf-lords. Dwarves could not be made into wraiths, but their rings kindled a hunger for gold. Four were consumed by dragons; Sauron recovered the other three, the last taken from Thráin in Dol Guldur."],
-  nine: ["The Nine", "Given to kings, sorcerers and warriors of Men. Their bearers won wealth and long life, then faded into the Nazgûl, the Ringwraiths, wholly enslaved to the One."],
+  one: ["The One Ring", "Forged by Sauron alone in the fires of Orodruin around SA 1600, to master all the other rings; into it he poured much of his own native power. Plain gold to the eye, it shows a fiery inscription in the Black Speech when heated. It makes a mortal wearer invisible, but draws him toward the shadow-world where the Ringwraiths walk, and it stretches out his life without adding to it. It has a will of its own and always seeks its master: it abandoned Isildur, deserted Gollum, and came to Bilbo's hand. Cut from Sauron's hand by Isildur, lost in the Anduin, hoarded by Gollum, found by Bilbo, and unmade where it was made on 25 March TA 3019."],
+  three: ["The Three", "Narya, Nenya and Vilya were made by Celebrimbor alone and never touched by Sauron. They were not made to conquer or to hide, but to understand, to make and to heal, to keep things unstained by time. When Sauron put on the One, Celebrimbor sent them away into the keeping of the Wise, and Sauron never laid hands on them. Yet they were bound to the One: while it endured the Elves dared not use them openly, and when it was destroyed their power faded."],
+  narya: ["Narya, the Ring of Fire", "Set with a red stone. Celebrimbor gave it to Gil-galad, who passed it to Círdan; Círdan gave it to Gandalf on his arrival, to kindle hearts against despair. Its power is to rouse courage and resist weariness. Gandalf wore it hidden for two thousand years, and few ever knew. Only at the Grey Havens did it show openly on his hand."],
+  nenya: ["Nenya, the Ring of Adamant", "Mithril set with a white stone, the Ring of Water. Worn by Galadriel, it preserved Lothlórien from the decay of time. Frodo, as a Ring-bearer, could see it on her finger when Sam could not. She knew the cost of his errand: if the One were destroyed, Nenya would fail, and the Golden Wood would fade."],
+  vilya: ["Vilya, the Ring of Air", "Gold with a great blue stone, mightiest of the Three. Held by Gil-galad, then by Elrond at Rivendell. Under its power the valley of Imladris stayed a refuge through the long wars of the North, untouched even when Angmar was at its height. Elrond wore it openly at last on the road to the Havens."],
+  seven: ["The Seven", "Given to the Dwarf-lords. Durin's folk held that their ring was given to their king by Celebrimbor himself, not by Sauron. Dwarves could not be made into wraiths or slaves, but their rings kindled a hunger for gold that brought ruin wherever it went. Four were consumed by dragons; Sauron recovered the other three, the last taken from Thráin in Dol Guldur."],
+  nine: ["The Nine", "Given to kings, sorcerers and warriors of Men. Their bearers won wealth and long life, then faded into the Nazgûl, the Ringwraiths, wholly enslaved to the One. Sauron kept the Nine himself, and through them he ruled the wraiths. Only two are named: their lord, the Witch-king of Angmar, and Khamûl the Easterling, who haunted Dol Guldur. They fear water and fire, and they hunt chiefly by scent, for in daylight they see only shadows."],
 };
 
 export const SILMARILS: [string, string][] = [
@@ -332,16 +349,16 @@ export const SILMARILS: [string, string][] = [
 ];
 
 export const PEOPLES: [string, string, string][] = [
-  ["Elves", "Quendi, the Firstborn", "Awoke beneath the stars at Cuiviénen. Immortal and bound to the world, they divided into the Vanyar, Noldor and Teleri who went West, the Sindar who stayed, and the Silvan folk of the woods. In the end they fade, or sail into the West."],
-  ["Men", "Atani, the Followers", "Awoke at the first sunrise. Their gift from Ilúvatar is death, release from the circles of the world. The Edain became the Númenóreans and later the Dúnedain; other peoples include the Rohirrim, Easterlings, Haradrim and Drúedain."],
-  ["Hobbits", "Periannath, the Halflings", "A small, earthy branch of Men. Harfoots, Stoors and Fallohides crossed the Misty Mountains and settled the Shire in TA 1601."],
-  ["Dwarves", "Khazâd, the Naugrim", "Made in secret by Aulë and given true life by Ilúvatar. Descended from seven Fathers, chief among them Durin the Deathless, whose folk delved Khazad-dûm."],
-  ["Ainur", "Valar and Maiar", "Holy spirits of Ilúvatar's thought. Those who entered the world are the Valar, its great powers, and the lesser Maiar who serve them."],
-  ["Istari", "the wizards", "Five Maiar sent around TA 1000 in the guise of old men: Gandalf, Saruman, Radagast and the two Blue Wizards, Alatar and Pallando, who went into the East."],
-  ["Ents", "Onodrim, shepherds of trees", "Woken in answer to Yavanna's fear for the forests. Slow to anger and terrible when roused; they lost the Entwives long ago."],
-  ["Eagles", "birds of Manwë", "Thorondor aided the Noldor; Gwaihir bore Gandalf from Orthanc and lifted the Ring-bearers from the slopes of Mount Doom."],
-  ["Orcs and Trolls", "servants of the Shadow", "Bred by Morgoth in mockery of the Children of Ilúvatar. Saruman and Sauron later raised the stronger Uruk-hai and the Olog-hai."],
-  ["Dragons and Balrogs", "terrors of Morgoth", "Fire-drakes such as Glaurung, winged Ancalagon and Smaug; and the Balrogs, Maiar of fire turned to his service."],
+  ["Elves", "Quendi, the Firstborn", "Awoke beneath the stars at Cuiviénen. Immortal and bound to the world, they divided into the Vanyar, Noldor and Teleri who went West, the Sindar who stayed, and the Silvan folk of the woods. They do not sicken or age, but they can be slain, or die of grief, and then their spirits go to the Halls of Mandos and may in time return. In the end they fade, or sail into the West."],
+  ["Men", "Atani, the Followers", "Awoke at the first sunrise. Their gift from Ilúvatar is death, release from the circles of the world; even the Elves do not know where they go. The Edain became the Númenóreans, granted three times the span of other Men, and later the Dúnedain, whose long years are the last echo of it. Other peoples include the Rohirrim, Easterlings, Haradrim and Drúedain."],
+  ["Hobbits", "Periannath, the Halflings", "A small, earthy branch of Men. Harfoots, Stoors and Fallohides crossed the Misty Mountains and settled the Shire in TA 1601. They love good food, gardens, gifts and family trees, distrust machines and adventures, and can vanish quietly when big folk blunder by. Pipe-weed was their gift to the world. Where they first came from, they themselves had forgotten."],
+  ["Dwarves", "Khazâd, the Naugrim", "Made in secret by Aulë and given true life by Ilúvatar. Descended from seven Fathers, chief among them Durin the Deathless, whose folk delved Khazad-dûm. Aulë made them stubborn and hardy to endure the days of Melkor. They work stone and metal better than anyone, keep their own tongue secret, and forget neither a wrong nor a kindness. Their women are few, and so like the men in looks that other peoples believed there were none."],
+  ["Ainur", "Valar and Maiar", "Holy spirits of Ilúvatar's thought. Those who entered the world are the Valar, its great powers, and the lesser Maiar who serve them. They can take bodily shape as Elves and Men do, but are not bound to it. The Valar govern Arda on Ilúvatar's behalf; some Maiar, Sauron and the Balrogs among them, were turned to evil."],
+  ["Istari", "the wizards", "Five Maiar sent around TA 1000 in the guise of old men: Gandalf, Saruman, Radagast and the two Blue Wizards, Alatar and Pallando, who went into the East. They were forbidden to meet Sauron's power with power, or to dominate the peoples they came to help, and their bodies could tire and be hurt. Only Gandalf kept faith to the end."],
+  ["Ents", "Onodrim, shepherds of trees", "Woken in answer to Yavanna's fear for the forests. Slow to anger and terrible when roused; they lost the Entwives long ago. The longer they live the more tree-like they grow, and some have sunk into sleep and become trees. Their speech is so slow that a name is a whole story, and their strength can break stone walls."],
+  ["Eagles", "birds of Manwë", "Thorondor aided the Noldor; Gwaihir bore Gandalf from Orthanc and lifted the Ring-bearers from the slopes of Mount Doom. They watch Middle-earth for Manwë and cannot simply be summoned; they come rarely, and usually when hope is nearly gone."],
+  ["Orcs and Trolls", "servants of the Shadow", "Bred by Morgoth in mockery of the Children of Ilúvatar. Saruman and Sauron later raised the stronger Uruk-hai and the Olog-hai. Orcs hate the Sun, their masters and each other, and are always quarrelling; Tolkien never fully settled where they came from. Trolls of the old kind turn to stone in daylight."],
+  ["Dragons and Balrogs", "terrors of Morgoth", "Fire-drakes such as Glaurung, winged Ancalagon and Smaug; and the Balrogs, Maiar of fire turned to his service. A dragon's gaze and voice are as dangerous as its flame. The Balrogs, cloaked in shadow and wielding whips of fire, were the most feared of Morgoth's captains."],
 ];
 
 export const OTHER_TONGUES: [string, string][] = [

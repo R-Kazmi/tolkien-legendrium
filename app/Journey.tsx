@@ -7,6 +7,7 @@ import Community from "./Community";
 import { journey } from "./state";
 import { POWER_NOTES } from "./powers";
 import { TALE_NOTES } from "./tales";
+import { PERSON_NOTES } from "./people";
 import { createWorld } from "./world";
 
 const CHAPTERS = [
@@ -632,11 +633,12 @@ export default function Journey() {
     if (reading.kind === "tale") {
       const t = TALES[reading.i];
       const n = TALE_NOTES[t.title];
-      return { label: t.source, title: t.title, sub: "", body: [...t.body, ...(n?.more ?? [])], foot: t.screen ?? "", tint: "#e3b55c", seal: "", notes: n };
+      return { label: t.source, title: t.title, sub: "", body: [...t.body, ...(n?.more ?? [])], foot: t.screen ?? "", tint: "#e3b55c", seal: "", facts: n ? [["When", n.when], ["Where", n.where]] : [], thread: n?.thread, who: n?.who, read: n?.read };
     }
     const c = CHARACTERS[reading.i];
     const ages = c[3].split("").map((a) => ({ "1": "First", "2": "Second", "3": "Third" })[a]).join(" and ");
-    return { label: `${KINDS[c[2]].label}, ${ages} Age`, title: c[0], sub: c[1], body: [c[4]], foot: `On screen: ${c[5]}`, tint: KINDS[c[2]].tint, seal: c[0][0], notes: undefined };
+    const n = PERSON_NOTES[c[0]];
+    return { label: `${KINDS[c[2]].label}, ${ages} Age`, title: c[0], sub: c[1], body: [c[4], ...(n?.more ?? [])], foot: `On screen: ${c[5]}`, tint: KINDS[c[2]].tint, seal: c[0][0], facts: n ? [["Home", n.home], ["Kin", n.kin]] : [], thread: n?.thread, who: undefined, read: n?.read };
   }, [reading]);
 
   const ch = CHAPTERS[chapter];
@@ -950,20 +952,23 @@ export default function Journey() {
             <p className="mono">{sheet.label}</p>
             <h3>{sheet.title}</h3>
             {sheet.sub && <p className="hand">{sheet.sub}</p>}
-            {sheet.notes && (
+            {sheet.facts.length > 0 && (
               <dl className="facts">
-                <div><dt className="mono">When</dt><dd>{sheet.notes.when}</dd></div>
-                <div><dt className="mono">Where</dt><dd>{sheet.notes.where}</dd></div>
+                {sheet.facts.map(([k, v]) => <div key={k}><dt className="mono">{k}</dt><dd>{v}</dd></div>)}
               </dl>
             )}
             {sheet.body.map((p, i) => <p key={i} className={i === 0 ? "first" : undefined}>{p}</p>)}
-            {sheet.notes && (
+            {sheet.thread && <p className="thread-line">{sheet.thread}</p>}
+            {sheet.who && (
               <>
-                <p className="thread-line">{sheet.notes.thread}</p>
                 <p className="mono sec">Who is in it</p>
-                <ul className="who">{sheet.notes.who.map((w) => <li key={w}>{w}</li>)}</ul>
-                <p className="mono sec">Where to read it</p>
-                <p className="read">{sheet.notes.read}</p>
+                <ul className="who">{sheet.who.map((w) => <li key={w}>{w}</li>)}</ul>
+              </>
+            )}
+            {sheet.read && (
+              <>
+                <p className="mono sec">Where to read {sheet.seal ? "of them" : "it"}</p>
+                <p className="read">{sheet.read}</p>
               </>
             )}
             {sheet.foot && <p className="foot">{sheet.foot}</p>}
