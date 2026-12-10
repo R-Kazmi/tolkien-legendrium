@@ -1,0 +1,5 @@
+[build.environment]
+  # NEON_BRANCH holds a plain branch name, which also appears throughout the
+  # Next.js build output, so Netlify's secret scan flags it as a leak.
+  # It is not a secret; skip it in the scan.
+  SECRETS_SCAN_OMIT_KEYS = "NEON_BRANCH"
