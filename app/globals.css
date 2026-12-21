@@ -628,7 +628,8 @@ main { position: relative; z-index: 2; }
 .hud-heart:hover { border-color: #ff6b7d; }
 .hud-heart:hover svg { stroke: #ff6b7d; transform: scale(1.15); }
 .hud-heart.on svg { fill: #ff5468; stroke: #ff5468; filter: drop-shadow(0 0 8px rgba(255, 84, 104, 0.8)); animation: beat 0.5s var(--ease); }
-.hud-heart.on { border-color: rgba(255, 84, 104, 0.6); }
+.hud-heart.on { border-color: rgba(255, 84, 104, 0.6); cursor: default; }
+.hud-heart.on:hover svg { transform: none; }
 @keyframes beat { 40% { transform: scale(1.45); } }
 .hud-facts { padding: 0.55rem 0.95rem; border: 1px solid var(--gold); border-radius: 99px; color: var(--gold); background: rgba(5, 6, 10, 0.4); backdrop-filter: blur(6px); transition: 0.25s var(--ease); display: flex; align-items: center; gap: 0.5rem; }
 .hud-facts:hover { background: var(--gold); color: var(--ink); }

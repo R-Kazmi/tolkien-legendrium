@@ -6,6 +6,8 @@ import type { FormEvent } from "react";
 type Fact = { id: number; parentId: number | null; author: string; body: string; createdAt: string; own: boolean; score: number; mine: number };
 type Snapshot = { likes: number; liked: boolean; facts: Fact[] };
 
+const LIKED = "arda-liked";
+
 function visitorId() {
   let v = localStorage.getItem("arda-visitor");
   if (!v) { v = crypto.randomUUID(); localStorage.setItem("arda-visitor", v); }
@@ -32,13 +34,23 @@ export default function Community() {
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
   const [sort, setSort] = useState<"top" | "new">("top");
+  const [liked, setLiked] = useState(false);
   const visitor = useRef("");
   const closeBtn = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     visitor.current = visitorId();
     setName(localStorage.getItem("arda-name") ?? "");
-    fetch(`/api/community?v=${visitor.current}`).then((r) => (r.ok ? r.json() : null)).then((d) => d && setData(d)).catch(() => {});
+    // A like is given once. The browser remembers it, so the heart stays lit and cannot be pressed again.
+    const remembered = localStorage.getItem(LIKED) === "1";
+    setLiked(remembered);
+    fetch(`/api/community?v=${visitor.current}`).then((r) => (r.ok ? r.json() : null)).then((d: Snapshot | null) => {
+      if (!d) return;
+      setData(d);
+      if (d.liked) { localStorage.setItem(LIKED, "1"); setLiked(true); }
+      else if (remembered) send({ action: "like" }); // remembered here but never reached the guest book: send it again
+    }).catch(() => {});
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const send = useCallback(async (payload: Record<string, unknown>) => {
@@ -53,7 +65,10 @@ export default function Community() {
   }, []);
 
   const like = () => {
-    setData((d) => d && { ...d, liked: !d.liked, likes: d.likes + (d.liked ? -1 : 1) });
+    if (liked || !data) return;
+    localStorage.setItem(LIKED, "1");
+    setLiked(true);
+    setData((d) => d && { ...d, liked: true, likes: d.likes + (d.liked ? 0 : 1) });
     send({ action: "like" });
   };
   const vote = (f: Fact, value: number) => {
@@ -115,7 +130,7 @@ export default function Community() {
 
   return (
     <>
-      <button className={`hud-heart${data?.liked ? " on" : ""}`} onClick={like} aria-pressed={!!data?.liked} aria-label={data?.liked ? "Unlike this site" : "Like this site"} title="Like this telling">
+      <button className={`hud-heart${liked ? " on" : ""}`} onClick={like} aria-pressed={liked} aria-disabled={liked} aria-label={liked ? "You liked this site" : "Like this site"} title={liked ? "You liked this telling" : "Like this telling"}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 4.6 13.4a4.9 4.9 0 0 1 0-7 5 5 0 0 1 7 0l.4.4.4-.4a5 5 0 0 1 7 0 4.9 4.9 0 0 1 0 7Z" /></svg>
         <b>{data ? data.likes : "·"}</b>
       </button>

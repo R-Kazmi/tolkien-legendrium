@@ -41,8 +41,8 @@ export async function POST(request: Request) {
 
   try {
     if (input.action === "like") {
-      const gone = await sql`delete from site_likes where visitor_id = ${visitor}::uuid returning 1`;
-      if (!gone.length) await sql`insert into site_likes (visitor_id) values (${visitor}::uuid) on conflict do nothing`;
+      // one like per visitor, given once: asking again changes nothing
+      await sql`insert into site_likes (visitor_id) values (${visitor}::uuid) on conflict do nothing`;
     } else if (input.action === "fact") {
       const author = String(input.author ?? "").trim().slice(0, 40);
       const body = String(input.body ?? "").trim().slice(0, 1200);
