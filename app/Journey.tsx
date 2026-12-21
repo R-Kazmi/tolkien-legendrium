@@ -656,6 +656,10 @@ export default function Journey() {
         <div className="hud-tools">
           <Community />
           <button className="hud-sound mono" onClick={() => setSound(!sound)} aria-pressed={sound}>Sound <i className={sound ? "on" : ""}>on</i><i className={sound ? "" : "on"}>off</i></button>
+          <a className="hud-support mono" href="https://kamzi1.gumroad.com/l/coffee" target="_blank" rel="noopener noreferrer" aria-label="Support this site, buy me a coffee (opens in a new tab)" title="Buy me a coffee">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5ZM17 10.5h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12.5 3v3" /></svg>
+            Support
+          </a>
         </div>
         <div className="hud-rule" aria-hidden="true">{CHAPTERS.map((c, i) => <i key={i} className={i <= chapter ? "past" : ""} />)}<span /></div>
         <span className="corner tl" /><span className="corner tr" /><span className="corner bl" /><span className="corner br" />
