@@ -4,6 +4,7 @@ import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 import { journey } from "./state";
+import { createCast } from "./cast";
 
 /* ───────────────────────── helpers ───────────────────────── */
 
@@ -151,6 +152,17 @@ const MOTES: Mote[] = [
   mote(5.64, "#ff5a20", 0.8, 1.3, 1.2), mote(5.8, "#ff5a20", 0.9, 1.6, 1.2), mote(5.86, "#9a9088", 0.5, -0.6), mote(5.9, "#ffffff", 0, 0.1), mote(6.03, "#ffe0b0", 0.18, 0.1),
   mote(6.6, "#ffe0b0", 0.1, 0.1), mote(6.7, "#ffffff", 0, 0.1), mote(8.1, "#ffffff", 0, 0.1),
 ];
+
+/** Where the camera stands and looks at story time t, before any sway. */
+function camAt(t: number, pos: THREE.Vector3, look: THREE.Vector3) {
+  let i = 0;
+  while (i < CAM.length - 2 && t >= CAM[i + 1][0]) i++;
+  const a = CAM[i], b = CAM[Math.min(i + 1, CAM.length - 1)];
+  let f = clamp((t - a[0]) / Math.max(1e-6, b[0] - a[0]));
+  f = f * f * (3 - 2 * f);
+  pos.set(mix(a[1], b[1], f), mix(a[2], b[2], f), mix(a[3], b[3], f));
+  look.set(mix(a[4], b[4], f), mix(a[5], b[5], f), mix(a[6], b[6], f));
+}
 
 function span<T extends { t: number }>(keys: T[], t: number): [T, T, number] {
   if (t <= keys[0].t) return [keys[0], keys[0], 0];
@@ -959,6 +971,15 @@ export function createWorld(canvas: HTMLCanvasElement, veil: HTMLElement) {
   havens.add(ship);
   scene.add(havens);
 
+  /* the cast: everyone and everything that moves through these sets */
+  const cast = createCast({
+    scene, camera, small, dpr, uTime, sprite, camAt, ship,
+    sets: { music, trees, bel, numenor, rings, shire, mordor, moria },
+    ground: { bel: hBeleriand, num: hNumenor, shire: hShire, mordor: hMordor },
+    water: { mesh: water, u: waterU },
+  });
+  const envAmb = new THREE.Color(), envKey = new THREE.Color(), envDir = new THREE.Vector3();
+
   /* ── per-frame state ── */
   const cTop = new THREE.Color(), cBot = new THREE.Color(), cGlow = new THREE.Color(), cSun = new THREE.Color(), cA = new THREE.Color(), cB = new THREE.Color();
   const gd = new THREE.Vector3(), look = new THREE.Vector3(), pos = new THREE.Vector3();
@@ -1203,15 +1224,9 @@ export function createWorld(canvas: HTMLCanvasElement, veil: HTMLElement) {
     }
 
     /* camera */
-    let i = 0;
-    while (i < CAM.length - 2 && t >= CAM[i + 1][0]) i++;
-    const a = CAM[i], b = CAM[Math.min(i + 1, CAM.length - 1)];
-    let f = clamp((t - a[0]) / Math.max(1e-6, b[0] - a[0]));
-    f = f * f * (3 - 2 * f);
+    camAt(t, pos, look);
     pointer.sx += (pointer.x - pointer.sx) * 0.04; pointer.sy += (pointer.y - pointer.sy) * 0.04;
     const px = still ? 0 : pointer.sx, py = still ? 0 : pointer.sy;
-    pos.set(mix(a[1], b[1], f), mix(a[2], b[2], f), mix(a[3], b[3], f));
-    look.set(mix(a[4], b[4], f), mix(a[5], b[5], f), mix(a[6], b[6], f));
     const reach = pos.distanceTo(look) * 0.035;
     pos.x += Math.sin(time * 0.21) * reach * 0.4 + px * reach * 2.2;
     pos.y += Math.cos(time * 0.17) * reach * 0.25 - py * reach * 1.4;
@@ -1221,6 +1236,11 @@ export function createWorld(canvas: HTMLCanvasElement, veil: HTMLElement) {
     heavens.position.copy(camera.position);
     sun.target.position.copy(camera.position);
     sun.position.copy(camera.position).addScaledVector(gd.set(skyU.uGlowDir.value.x, Math.max(0.25, skyU.uGlowDir.value.y), skyU.uGlowDir.value.z), 100);
+
+    envAmb.copy(cTop).lerp(cBot, 0.5).multiplyScalar(0.25 + sunI * 0.5);
+    envKey.copy(cSun).multiplyScalar(sunI * 0.85);
+    envDir.copy(sun.position).sub(camera.position).normalize();
+    cast(t, time, envAmb, envKey, envDir, fog.color, fog.density);
 
     /* veil */
     let vo = 0, vc = "#000000";
